@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3 uid="uid://ctouvqvsruivr"]
+
+[ext_resource type="Script" uid="uid://cuxtaoqlggynt" path="res://controller.gd" id="1_kpjcp"]
+[ext_resource type="PackedScene" uid="uid://dr4jg7elpf5yw" path="res://Actor.tscn" id="1_xhfnw"]
+[ext_resource type="Script" uid="uid://c4u18oqq1xbxm" path="res://input.gd" id="3_kne1u"]
+[ext_resource type="Script" uid="uid://d350u8evihs1u" path="res://addons/netfox/rollback/rollback-synchronizer.gd" id="4_e80uo"]
+[ext_resource type="Script" uid="uid://bav1ibyqair4p" path="res://camera.gd" id="4_tdg3f"]
+[ext_resource type="Script" uid="uid://dour8fehaaugp" path="res://addons/netfox/tick-interpolator.gd" id="5_cxr5p"]
+
+[node name="Player" type="Node3D"]
+script = ExtResource("1_kpjcp")
+
+[node name="Actor" parent="." instance=ExtResource("1_xhfnw")]
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("3_kne1u")
+
+[node name="Camera" type="Camera3D" parent="."]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 4, 7)
+current = true
+script = ExtResource("4_tdg3f")
+
+[node name="RollbackSynchronizer" type="Node" parent="." node_paths=PackedStringArray("root")]
+script = ExtResource("4_e80uo")
+root = NodePath("..")
+state_properties = Array[String](["Actor:global_transform"])
+input_properties = Array[String](["Input:movement", "Input:jump", "Input:look"])
+metadata/_custom_type_script = "uid://d350u8evihs1u"
+
+[node name="TickInterpolator" type="Node" parent="." node_paths=PackedStringArray("root")]
+script = ExtResource("5_cxr5p")
+root = NodePath("..")
+properties = Array[String](["Actor:global_transform"])
+metadata/_custom_type_script = "uid://dour8fehaaugp"

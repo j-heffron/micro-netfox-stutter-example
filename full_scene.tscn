@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://de0hnr7iivh5a"]
+
+[ext_resource type="PackedScene" uid="uid://ctouvqvsruivr" path="res://Player.tscn" id="1_i3tp1"]
+[ext_resource type="Script" uid="uid://c8aaptta3mov2" path="res://spinner.gd" id="2_ych8l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i3tp1"]
+albedo_color = Color(0.2755, 0.2810583, 0.29, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i3tp1"]
+material = SubResource("StandardMaterial3D_i3tp1")
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i3tp1"]
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ych8l"]
+albedo_color = Color(1, 0.43, 0.43, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_i3tp1"]
+material = SubResource("StandardMaterial3D_ych8l")
+height = 4.0
+
+[node name="FullScene" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_i3tp1")]
+
+[node name="Platform" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="Platform"]
+mesh = SubResource("BoxMesh_i3tp1")
+skeleton = NodePath("../Collision")
+
+[node name="Collision" type="CollisionShape3D" parent="Platform"]
+shape = SubResource("BoxShape3D_i3tp1")
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.60320795, 0.79758394, 0, -0.79758394, 0.60320795, 0, 6, 0)
+sky_mode = 1
+
+[node name="Spinner" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7)
+script = ExtResource("2_ych8l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Spinner"]
+mesh = SubResource("CylinderMesh_i3tp1")
